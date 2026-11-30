@@ -3,12 +3,6 @@ package model;
 
 import java.time.LocalDate;
 
-/**
- * Savings account: earns 0.05% interest per month and does NOT allow withdrawals.
- * <p>
- * Note: the class diagram shows interestRate = 0.05. The assignment text says
- * "0.05% monthly", so the stored fraction is 0.0005 (0.05 / 100).
- */
 public class SavingsAccount extends Account implements Interest {
     /** 0.05% per month, expressed as a fraction. */
     public static final double INTEREST_RATE = 0.0005;
@@ -37,18 +31,12 @@ public class SavingsAccount extends Account implements Interest {
         return false;
     }
 
-    /**
-     * OVERRIDES Account.withdraw(): savings accounts never allow money out. Because every
-     * public withdraw and transferTo goes through this method, the rule cannot be bypassed.
-     */
     @Override
     protected Transaction withdraw(double amount, TransactionType type, String description)
             throws BankingException {
         throw new WithdrawalNotAllowedException(
                 "Withdrawals and transfers out are not allowed on Savings account " + getAccountNumber() + ".");
     }
-
-    // ------------------------------------------------------------------ Interest interface
 
     @Override
     public double getInterestRate() {

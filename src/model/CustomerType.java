@@ -1,6 +1,5 @@
 package model;
 
-/** Discriminator for the two kinds of customer. */
 public enum CustomerType {
     INDIVIDUAL("Individual"),
     COMPANY("Company");

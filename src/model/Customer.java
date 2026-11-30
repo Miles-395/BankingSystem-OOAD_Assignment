@@ -7,11 +7,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
-/**
- * Abstract base class for all bank customers (ABSTRACTION + INHERITANCE).
- * A customer can hold many accounts; an account cannot exist without its customer
- * (the composition shown in the class diagram).
- */
 public abstract class Customer {
     private final String customerId;
     private String contactInfo;
@@ -32,18 +27,10 @@ public abstract class Customer {
 
     public abstract CustomerType getCustomerType();
 
-    /**
-     * Age in whole years. For the base class this is how long the customer has
-     * banked with us; IndividualCustomer OVERRIDES it to return the person's age.
-     */
     public int getAge() {
         return Period.between(dateJoined, LocalDate.now()).getYears();
     }
 
-    /**
-     * Whether this customer is allowed to open the given type of account.
-     * Overridden by CompanyCustomer (POLYMORPHISM).
-     */
     public boolean canOpen(AccountType type) {
         return true;
     }
@@ -60,7 +47,7 @@ public abstract class Customer {
         }
     }
 
-    /** @return a read-only view of the accounts (ENCAPSULATION: callers cannot modify the list). */
+    /** @return a read-only view of the accounts */
     public List<Account> getAccounts() {
         return Collections.unmodifiableList(accounts);
     }

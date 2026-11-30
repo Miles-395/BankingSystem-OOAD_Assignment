@@ -1,9 +1,6 @@
 package model;
 
-/**
- * A bank teller (staff member) who logs in and serves customers.
- * This is the "Bank Teller" actor from the use case diagram.
- */
+/**A bank teller (staff member) who logs in and serves customers. */
 public class BankTeller {
     private String staffId;
     private String fullName;

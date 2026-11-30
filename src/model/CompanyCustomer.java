@@ -43,10 +43,6 @@ public class CompanyCustomer extends Customer {
         return CustomerType.COMPANY;
     }
 
-    /**
-     * OVERRIDES Customer.canOpen(): a Cheque account is a salary account for a
-     * working person, so companies may only open Savings and Investment accounts.
-     */
     @Override
     public boolean canOpen(AccountType type) {
         return type != AccountType.CHEQUE;

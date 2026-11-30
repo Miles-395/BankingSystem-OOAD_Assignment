@@ -5,10 +5,6 @@ import java.time.format.DateTimeFormatter;
 import java.util.Objects;
 import java.util.UUID;
 
-/**
- * An immutable record of money moving into or out of an account.
- * Composed by Account: a transaction cannot exist without the account it belongs to.
- */
 public class Transaction {
     private static final DateTimeFormatter FORMAT = DateTimeFormatter.ofPattern("dd MMM yyyy HH:mm");
 

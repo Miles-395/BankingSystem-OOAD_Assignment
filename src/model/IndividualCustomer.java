@@ -47,7 +47,6 @@ public class IndividualCustomer extends Customer {
         return CustomerType.INDIVIDUAL;
     }
 
-    /** OVERRIDES Customer.getAge(): a person's age comes from their date of birth. */
     @Override
     public int getAge() {
         return Period.between(dateOfBirth, LocalDate.now()).getYears();

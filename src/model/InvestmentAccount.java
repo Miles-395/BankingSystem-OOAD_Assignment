@@ -3,10 +3,6 @@ package model;
 
 import java.time.LocalDate;
 
-/**
- * Investment account: earns 5% interest per month, allows deposits and withdrawals,
- * and can only be opened with an initial deposit of at least BWP 500.00.
- */
 public class InvestmentAccount extends Account implements Interest {
     /** 5% per month, expressed as a fraction. */
     public static final double INTEREST_RATE = 0.05;
@@ -36,8 +32,6 @@ public class InvestmentAccount extends Account implements Interest {
     public double getMinimumOpeningDeposit() {
         return MIN_INITIAL_DEPOSIT;
     }
-
-    // ------------------------------------------------------------------ Interest interface
 
     @Override
     public double getInterestRate() {

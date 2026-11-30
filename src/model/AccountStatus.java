@@ -1,8 +1,8 @@
 package model;
 
 /**
- * Lifecycle states of an account, taken from the BS State Machine diagram:
- * Account created, then PENDING_ACTIVATION, then ACTIVE (after the minimum deposit), then CLOSED (when closed).
+ * Lifecycle states of an account
+ * Account created, then PENDING_ACTIVATION, then ACTIVE (after the minimum deposit),
  */
 public enum AccountStatus {
     PENDING_ACTIVATION("Pending Activation"),
