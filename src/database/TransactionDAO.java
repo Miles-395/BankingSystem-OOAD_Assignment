@@ -78,7 +78,7 @@ public class TransactionDAO implements DataAccessObject<Transaction> {
         }
     }
 
-    /** Runs a SELECT (with at most one ? parameter) and turns each row into a Transaction. */
+    /** Runs a SELECT and turns each row into a Transaction. */
     private List<Transaction> runQuery(String sql, String parameter) throws SQLException {
         List<Transaction> list = new ArrayList<>();
         try (Connection conn = DatabaseConnection.getConnection();

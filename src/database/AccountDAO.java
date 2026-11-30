@@ -22,13 +22,10 @@ import java.util.List;
 /**
  * Saves and loads accounts using JDBC.
  * Savings, Investment and Cheque accounts are all stored in one "accounts" table;
- * the account_type column says which kind each row is.
  */
 public class AccountDAO implements DataAccessObject<Account> {
     private final CustomerDAO customerDAO = new CustomerDAO();
     private final TransactionDAO transactionDAO = new TransactionDAO();
-
-    // ------------------------------------------------------------ Create
 
     @Override
     public void save(Account account) throws SQLException {
@@ -37,7 +34,7 @@ public class AccountDAO implements DataAccessObject<Account> {
         }
     }
 
-    /** Saves a new account and its opening deposit together (both or neither). */
+    /** Saves a new account and its opening deposit together */
     public void saveNewAccount(Account account, List<Transaction> openingTransactions) throws SQLException {
         try (Connection conn = DatabaseConnection.getConnection()) {
             conn.setAutoCommit(false); // start a database transaction
@@ -68,8 +65,6 @@ public class AccountDAO implements DataAccessObject<Account> {
         setEmployer(ps, 8, account);
         ps.executeUpdate();
     }
-
-    // ------------------------------------------------------------ Read
 
     /**
      * Finds an account by its number. The owner is loaded with all of their accounts,
@@ -119,7 +114,6 @@ public class AccountDAO implements DataAccessObject<Account> {
         return new ArrayList<>(customer.getAccounts());
     }
 
-    /** Makes the next account number, starting at 1000000001. */
     public String nextAccountNumber() throws SQLException {
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement("SELECT MAX(account_number) FROM accounts")) {
@@ -131,8 +125,6 @@ public class AccountDAO implements DataAccessObject<Account> {
             return String.valueOf(next);
         }
     }
-
-    // ------------------------------------------------------------ Update
 
     @Override
     public void update(Account account) throws SQLException {
@@ -157,8 +149,7 @@ public class AccountDAO implements DataAccessObject<Account> {
     }
 
     /**
-     * "updateAccountState and Save Transaction History" from the Deposit sequence diagram.
-     * The new balances and the transactions are saved together: if one part fails, nothing is saved.
+     * updateAccountState and Save Transaction History
      */
     public void saveChanges(List<Account> accounts, List<Transaction> transactions) throws SQLException {
         try (Connection conn = DatabaseConnection.getConnection()) {
@@ -178,9 +169,7 @@ public class AccountDAO implements DataAccessObject<Account> {
         }
     }
 
-    // ------------------------------------------------------------ Monthly interest
-
-    /** Checks if interest was already paid for a month, e.g. "2026-11". */
+    /** Checks if interest was already paid for a month */
     public boolean interestAlreadyPaid(String month) throws SQLException {
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement("SELECT 1 FROM interest_runs WHERE period = ?")) {
@@ -216,8 +205,6 @@ public class AccountDAO implements DataAccessObject<Account> {
         }
     }
 
-    // ------------------------------------------------------------ Delete
-
     @Override
     public boolean delete(String accountNumber) throws SQLException {
         try (Connection conn = DatabaseConnection.getConnection();
@@ -226,8 +213,6 @@ public class AccountDAO implements DataAccessObject<Account> {
             return ps.executeUpdate() > 0;
         }
     }
-
-    // ------------------------------------------------------------ helpers
 
     /** Turns one row of the accounts table into the right kind of Account object. */
     public static Account makeAccount(ResultSet rs, Customer owner) throws SQLException {
@@ -248,7 +233,6 @@ public class AccountDAO implements DataAccessObject<Account> {
         }
     }
 
-    /** Only Cheque accounts have employer details; for the others these columns are left empty. */
     private void setEmployer(PreparedStatement ps, int index, Account account) throws SQLException {
         if (account instanceof ChequeAccount) {
             ChequeAccount cheque = (ChequeAccount) account;

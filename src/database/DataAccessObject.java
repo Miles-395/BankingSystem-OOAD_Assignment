@@ -4,7 +4,7 @@ import java.sql.SQLException;
 import java.util.List;
 
 /**
- * Interface for the CRUD operations (Create, Read, Update, Delete)
+ * Interface for the CRUD operations
  * that every DAO class must have. T is the class being saved, e.g. Customer.
  */
 public interface DataAccessObject<T> {

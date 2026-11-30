@@ -21,9 +21,6 @@ import java.util.List;
 
 /**
  * Sets up the database:
- * 1. creates the tables from schema.sql
- * 2. the first time only, adds 2 bank tellers and 10 sample customers with their accounts
- *    (the assignment asks for 10 sample records).
  */
 public class DatabaseInitializer {
     private final CustomerDAO customerDAO = new CustomerDAO();
@@ -40,7 +37,7 @@ public class DatabaseInitializer {
         }
     }
 
-    /** Runs the SQL in resources/schema.sql (H2's RUNSCRIPT command reads the file for us). */
+    /** Runs the SQL */
     private void createTables() throws SQLException {
         try (Connection conn = DatabaseConnection.getConnection();
              Statement statement = conn.createStatement()) {
@@ -103,7 +100,7 @@ public class DatabaseInitializer {
                 LocalDate.parse(joined));
     }
 
-    /** OVERLOADED: adds a sample account with just an opening deposit (no withdrawal). */
+    /** OVERLOADED: adds a sample account with just an opening deposit */
     private void seedAccount(Customer owner, AccountType type, int number, String branch, String employer,
                              double openingDeposit) throws SQLException, BankingException {
         seedAccount(owner, type, number, branch, employer, openingDeposit, 0);

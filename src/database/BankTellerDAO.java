@@ -24,7 +24,6 @@ public class BankTellerDAO implements DataAccessObject<BankTeller> {
         }
     }
 
-    /** "queryUserCredentials(staffId)" from the Login sequence diagram. */
     public BankTeller queryUserCredentials(String staffId) throws SQLException {
         return findById(staffId);
     }

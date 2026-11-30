@@ -15,9 +15,8 @@ import java.util.List;
 
 /**
  * Saves and loads customers using JDBC.
- * Like the class diagram, the shared details go in the "customers" table and the extra
+ * Like the class diagram, the shared details go in the "customers" table and the 
  * details go in "individual_customers" or "company_customers".
- * When a customer is loaded, all of their accounts are loaded too.
  */
 public class CustomerDAO implements DataAccessObject<Customer> {
 
@@ -27,7 +26,6 @@ public class CustomerDAO implements DataAccessObject<Customer> {
                     + "LEFT JOIN individual_customers i ON i.customer_id = c.customer_id "
                     + "LEFT JOIN company_customers co ON co.customer_id = c.customer_id ";
 
-    // ------------------------------------------------------------ Create
 
     @Override
     public void save(Customer customer) throws SQLException {
@@ -68,7 +66,6 @@ public class CustomerDAO implements DataAccessObject<Customer> {
         }
     }
 
-    // ------------------------------------------------------------ Read
 
     @Override
     public Customer findById(String customerId) throws SQLException {
@@ -124,7 +121,6 @@ public class CustomerDAO implements DataAccessObject<Customer> {
         }
     }
 
-    /** Makes the next customer id, e.g. C0011 when the highest id is C0010. */
     public String nextCustomerId() throws SQLException {
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement("SELECT MAX(customer_id) FROM customers")) {
@@ -136,8 +132,6 @@ public class CustomerDAO implements DataAccessObject<Customer> {
             return String.format("C%04d", next);
         }
     }
-
-    // ------------------------------------------------------------ Update
 
     @Override
     public void update(Customer customer) throws SQLException {
@@ -171,9 +165,7 @@ public class CustomerDAO implements DataAccessObject<Customer> {
         }
     }
 
-    // ------------------------------------------------------------ Delete
-
-    /** Deletes a customer. Their accounts and transactions are deleted too (ON DELETE CASCADE). */
+    /** Deletes a customer(ON DELETE CASCADE). */
     @Override
     public boolean delete(String customerId) throws SQLException {
         try (Connection conn = DatabaseConnection.getConnection();
@@ -183,9 +175,6 @@ public class CustomerDAO implements DataAccessObject<Customer> {
         }
     }
 
-    // ------------------------------------------------------------ helpers
-
-    /** Runs a customer query (with at most one ? parameter) and loads each customer's accounts. */
     private List<Customer> runQuery(String sql, String parameter) throws SQLException {
         List<Customer> customers = new ArrayList<>();
         try (Connection conn = DatabaseConnection.getConnection();
