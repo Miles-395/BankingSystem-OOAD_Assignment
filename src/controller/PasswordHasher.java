@@ -25,7 +25,6 @@ public class PasswordHasher {
         }
     }
 
-    /** "validatePassword" from the Login sequence diagram. */
     public static boolean matches(String password, String savedHash) {
         return hash(password).equals(savedHash);
     }

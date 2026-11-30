@@ -23,11 +23,6 @@ public class TransactionController {
         this.session = session;
     }
 
-    /**
-     * Follows the Deposit sequence diagram:
-     * initiateDeposit, fetchAccount, depositAmount (updates balance, creates Transaction)
-     * then save the account and transaction and return a success message with the new balance.
-     */
     public String initiateDeposit(String accountNumber, String amountText) throws BankingException, SQLException {
         BankTeller teller = session.getCurrentTeller();
         double amount = InputValidator.parseAmount(amountText, "Amount");
@@ -84,7 +79,7 @@ public class TransactionController {
         return "Transferred " + Money.format(amount) + " from " + from + " to " + to + ".";
     }
 
-    /** Transaction history of one account, newest first. */
+    // Transaction history 
     public List<Transaction> getHistory(String accountNumber) throws SQLException {
         if (accountNumber == null) {
             return new ArrayList<>();
@@ -101,7 +96,7 @@ public class TransactionController {
         return account;
     }
 
-    /** OVERLOADED helpers that put one item in a list. */
+    /** Put item into a list. */
     private List<Account> listOf(Account account) {
         List<Account> list = new ArrayList<>();
         list.add(account);

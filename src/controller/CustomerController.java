@@ -35,7 +35,7 @@ public class CustomerController {
         if (customerDAO.idNumberExists(id)) {
             throw new ValidationException("A customer with ID number " + id + " already exists.");
         }
-        // 2. Create the object and 3. save it
+        // 2. Create the object and save it
         IndividualCustomer customer = new IndividualCustomer(customerDAO.nextCustomerId(), id, firstName,
                 lastName, dateOfBirth, address, nextOfKin, contactInfo, LocalDate.now());
         customerDAO.save(customer);

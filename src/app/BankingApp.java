@@ -8,10 +8,6 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 
-/**
- * Starts the JavaFX program. It shows the login screen first,
- * then switches to the dashboard after a successful login.
- */
 public class BankingApp extends Application implements Navigator {
     private Stage stage;
     private AppContext context;
@@ -42,7 +38,6 @@ public class BankingApp extends Application implements Navigator {
         showScreen("DashboardView.fxml");
     }
 
-    /** Loads a screen from its FXML file in the resources folder and puts it in the window. */
     private void showScreen(String fxmlFile) {
         try {
             setRoot(BaseView.load(fxmlFile, context, this).getView());
@@ -51,7 +46,6 @@ public class BankingApp extends Application implements Navigator {
         }
     }
 
-    /** Puts a screen in the window (the first time it also loads styles.css). */
     private void setRoot(Parent root) {
         if (stage.getScene() == null) {
             Scene scene = new Scene(root, 1180, 760);

@@ -6,10 +6,6 @@ import model.BankTeller;
 
 import java.sql.SQLException;
 
-/**
- * Follows the Login sequence diagram:
- * authenticate(staffId, password), then queryUserCredentials(staffId), then validatePassword.
- */
 public class AuthService {
     private final BankTellerDAO tellerDAO = new BankTellerDAO();
 

@@ -15,11 +15,7 @@ import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Pays monthly interest: 5% for Investment accounts and 0.05% for Savings accounts.
- * This uses POLYMORPHISM: we only check "is this account an Interest?" and call payInterest().
- * Each account type uses its own rate.
- */
+/**Pays monthly interest: 5% for Investment accounts and 0.05% for Savings accounts. */
 public class InterestController {
     private final AccountDAO accountDAO = new AccountDAO();
     private final SessionManager session;

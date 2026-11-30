@@ -2,10 +2,6 @@ package controller;
 
 import model.ValidationException;
 
-/**
- * Checks the text the user typed into the screens.
- * Keeping these checks here means the screens (views) contain no validation logic.
- */
 public class InputValidator {
 
     /** Makes sure a field is not empty. */
@@ -43,7 +39,7 @@ public class InputValidator {
         return parseAmount(text, field);
     }
 
-    /** Turns text into a number that may be 0 but not negative (used for company turnover). */
+    /** Turns text into a number that may be 0 but not negative. */
     public static double parseNonNegative(String text, String field) throws ValidationException {
         if (text == null || text.isBlank()) {
             return 0;

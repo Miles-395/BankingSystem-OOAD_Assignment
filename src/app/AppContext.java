@@ -11,10 +11,7 @@ import model.BankingException;
 
 import java.sql.SQLException;
 
-/**
- * Creates the controllers once and shares them with all the screens.
- * All controllers share one SessionManager, so they all know who is logged in.
- */
+/* Creates the controllers once and shares them with all the screens. */
 public class AppContext {
     private final LoginController loginController;
     private final CustomerController customerController;

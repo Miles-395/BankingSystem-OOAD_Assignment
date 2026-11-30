@@ -17,7 +17,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Handles opening and closing accounts (Create Account use case) for AccountView. */
+/** Handles opening and closing accounts */
 public class AccountController {
     private final AccountDAO accountDAO = new AccountDAO();
     private final CustomerDAO customerDAO = new CustomerDAO();
@@ -27,11 +27,7 @@ public class AccountController {
         this.session = session;
     }
 
-    /**
-     * Opens a new account for a customer and returns it.
-     * Investment accounts need an initial deposit of at least BWP 500 ("Make initial deposit").
-     * Cheque accounts need the employer's name and address ("Provide Employment Information").
-     */
+    /* Opens a new account for a customer and returns it.    */
     public Account openAccount(String customerId, AccountType type, String branchName, String initialDepositText,
                                String employerName, String employerAddress) throws BankingException, SQLException {
         BankTeller teller = session.getCurrentTeller();
@@ -62,7 +58,7 @@ public class AccountController {
             InputValidator.requireText(employerAddress, "Employer (company) address");
         }
 
-        // 2. Create the right kind of account (the factory decides which subclass)
+        // 2. Create the right kind of account
         Account account = AccountFactory.create(type, accountDAO.nextAccountNumber(), customer, branch,
                 employerName, employerAddress);
         teller.createAccount(customer, account);
@@ -78,7 +74,7 @@ public class AccountController {
         return account;
     }
 
-    /** Close Account (the last step in the state machine). */
+    /** Close Account */
     public String closeAccount(String accountNumber) throws BankingException, SQLException {
         session.getCurrentTeller();
         Account account = findAccount(accountNumber);
