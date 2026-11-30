@@ -10,7 +10,6 @@ import javafx.scene.control.TextField;
 
 import java.util.List;
 
-/** Code for TransactionView.fxml: deposits, withdrawals, transfers and the transaction history. */
 public class TransactionView extends BaseView {
     @FXML
     private ComboBox<Account> accountBox;
@@ -33,7 +32,6 @@ public class TransactionView extends BaseView {
         loadAccounts(null);
     }
 
-    /** The text shown in each cell of the history table. The row is always a Transaction here. */
     @Override
     protected String cellText(Object row, String column) {
         Transaction t = (Transaction) row;
@@ -54,7 +52,6 @@ public class TransactionView extends BaseView {
         }
     }
 
-    /** Runs when a different account is chosen: shows its details and history. */
     @FXML
     private void handleAccountChanged() {
         showAccount(accountBox.getValue());
@@ -115,7 +112,6 @@ public class TransactionView extends BaseView {
         loadAccounts(selectedNumber());
     }
 
-    /** Reloads accounts from the database and keeps the current selection. */
     private void loadAccounts(String keepSelected) {
         try {
             List<Account> open = context.getAccountController().getOpenAccounts();

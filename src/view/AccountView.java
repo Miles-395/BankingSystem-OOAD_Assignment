@@ -12,7 +12,6 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 
-/** Code for AccountView.fxml: lists all accounts, opens new ones and closes existing ones. */
 public class AccountView extends BaseView {
     // "All Accounts" tab
     @FXML
@@ -43,7 +42,7 @@ public class AccountView extends BaseView {
     @Override
     protected void start() {
         setUpColumns(accountTable);
-        // getFeatures() is polymorphic: every account type describes its own rules.
+        // getFeatures() 
         accountTable.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Account>() {
             @Override
             public void changed(ObservableValue<? extends Account> obs, Account oldValue, Account a) {
@@ -65,7 +64,6 @@ public class AccountView extends BaseView {
         handleTypeChanged();
     }
 
-    /** The text shown in each table cell. The row is always an Account here. */
     @Override
     protected String cellText(Object row, String column) {
         Account a = (Account) row;
@@ -116,10 +114,6 @@ public class AccountView extends BaseView {
         }
     }
 
-    /**
-     * Runs when a different account type is chosen. Shows the employment fields only
-     * for Cheque accounts, and the rules of the chosen type.
-     */
     @FXML
     private void handleTypeChanged() {
         AccountType t = typeBox.getValue();

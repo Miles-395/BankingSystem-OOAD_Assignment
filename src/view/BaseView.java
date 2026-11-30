@@ -14,22 +14,11 @@ import javafx.util.Callback;
 import java.io.IOException;
 import java.util.Optional;
 
-/**
- * Abstract parent of every screen controller. Each screen has an FXML file in the
- * resources folder (the layout) and a class in this folder (the code behind it).
- * No business rules live here: the screens collect input, call a controller from the
- * controller package and show the result.
- */
 public abstract class BaseView {
     protected AppContext context;
     protected Navigator navigator;
     private Parent root;
 
-    /**
-     * Loads an FXML file from the resources folder, for example "LoginView.fxml".
-     * FXMLLoader creates the controller named in the file (fx:controller) and fills in
-     * its @FXML fields. Then we give the controller the AppContext and call start().
-     */
     public static BaseView load(String fxmlFile, AppContext context, Navigator navigator) throws IOException {
         FXMLLoader loader = new FXMLLoader(BaseView.class.getResource("/" + fxmlFile));
         Parent root = loader.load();
@@ -95,11 +84,6 @@ public abstract class BaseView {
         });
     }
 
-    /**
-     * The text for one cell of a table. "row" is the object shown in that row
-     * (for example an Account) and "column" is the column title.
-     * Screens with tables override this method.
-     */
     protected String cellText(Object row, String column) {
         return "";
     }

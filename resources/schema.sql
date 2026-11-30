@@ -1,11 +1,4 @@
--- =============================================================
 -- Banking System database schema
--- Mirrors the class diagram:
---   Customer (abstract)  -> customers + individual_customers / company_customers
---   Account (abstract)   -> accounts (account_type tells Savings / Investment / Cheque)
---   Transaction          -> transactions
---   BankTeller           -> bank_tellers
--- =============================================================
 
 CREATE TABLE IF NOT EXISTS bank_tellers (
     staff_id       VARCHAR(20)  NOT NULL PRIMARY KEY,

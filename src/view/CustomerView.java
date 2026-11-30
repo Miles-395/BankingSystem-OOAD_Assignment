@@ -12,7 +12,6 @@ import javafx.scene.control.TextField;
 
 import java.time.LocalDate;
 
-/** Code for CustomerView.fxml: lists customers and registers individual or company customers. */
 public class CustomerView extends BaseView {
     // "All Customers" tab
     @FXML
@@ -55,7 +54,7 @@ public class CustomerView extends BaseView {
     @Override
     protected void start() {
         setUpColumns(customerTable);
-        // getDetails() is polymorphic: individuals and companies describe themselves differently.
+        // getDetails()
         customerTable.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Customer>() {
             @Override
             public void changed(ObservableValue<? extends Customer> obs, Customer oldValue, Customer c) {
@@ -69,7 +68,7 @@ public class CustomerView extends BaseView {
         refresh();
     }
 
-    /** The text shown in each table cell. The row is always a Customer here. */
+    
     @Override
     protected String cellText(Object row, String column) {
         Customer c = (Customer) row;
@@ -103,7 +102,6 @@ public class CustomerView extends BaseView {
         return text;
     }
 
-    /** Runs every time a key is typed in the search box (onKeyReleased in the FXML). */
     @FXML
     private void handleSearch() {
         refresh();

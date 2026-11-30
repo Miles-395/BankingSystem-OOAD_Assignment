@@ -10,7 +10,6 @@ import model.Interest;
 import java.time.YearMonth;
 import java.util.List;
 
-/** Code for InterestView.fxml: previews and pays monthly interest on Savings and Investment accounts. */
 public class InterestView extends BaseView {
     @FXML
     private ComboBox<YearMonth> monthBox;
@@ -70,7 +69,6 @@ public class InterestView extends BaseView {
         }
     }
 
-    /** Reloads the table, the total and the "paid / not paid" label. Also runs when the month changes. */
     @FXML
     private void refresh() {
         try {

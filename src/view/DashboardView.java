@@ -6,7 +6,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 
-/** Code for DashboardView.fxml: a side menu and the selected screen in the centre. */
 public class DashboardView extends BaseView {
     @FXML
     private BorderPane mainPane;
@@ -29,8 +28,6 @@ public class DashboardView extends BaseView {
         userLabel.setText("Logged in as\n" + teller.getFullName() + " (" + teller.getStaffId() + ")");
         showOverview();
     }
-
-    // One method for each menu button (onAction in DashboardView.fxml)
 
     @FXML
     private void showOverview() {
@@ -63,10 +60,6 @@ public class DashboardView extends BaseView {
         navigator.showLogin();
     }
 
-    /**
-     * Loads a screen from its FXML file and shows it in the middle of the window.
-     * The screen is loaded again each time, so it always shows fresh data.
-     */
     private void showScreen(String fxmlFile, Button menuButton) {
         Button[] buttons = {overviewButton, customersButton, accountsButton, transactionsButton, interestButton};
         for (Button b : buttons) {
